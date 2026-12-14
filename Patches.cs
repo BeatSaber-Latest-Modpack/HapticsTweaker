@@ -1,7 +1,11 @@
-﻿using BeatSaber.Haptics;
+﻿using System;
+using System.Linq.Expressions;
+using BeatSaber.Haptics;
+using HarmonyLib;
 using SiraUtil.Affinity;
 using SiraUtil.Logging;
 using UnityEngine;
+using UnityEngine.XR;
 using Zenject;
 
 namespace HapticsTweaker
@@ -109,6 +113,36 @@ namespace HapticsTweaker
             ____rumblePreset._strength = 0.75f;
             if (!_config.EnableMod) return;
             ____rumblePreset._strength = _config.WallClashHapticStrength;
+        }
+    }
+
+    internal class ArcAndObstacleHapticPatch : IAffinity
+    {
+        [Inject] private readonly PluginConfig _config = null;
+        readonly HapticPresetSO preset = Presets.Create();
+
+        private static readonly Func<object, bool> IsActive = CreateIsActive();
+
+        private static Func<object, bool> CreateIsActive()
+        {
+            var stateType = AccessTools.Inner(typeof(ArcAndObstacleHapticEffectManager), "EffectState");
+            var param = Expression.Parameter(typeof(object));
+            var body = Expression.Property(Expression.Convert(param, stateType), "isActive");
+            return Expression.Lambda<Func<object, bool>>(body, param).Compile();
+        }
+
+        [AffinityPrefix]
+        [AffinityPatch(typeof(ArcAndObstacleHapticEffectManager), "UpdateHaptic")]
+        private bool Prefix(object state, XRNode node, HapticFeedbackManager ____hapticFeedbackManager, HapticPresetSO ____hapticPreset)
+        {
+            if (!_config.EnableMod) return true;
+            if (!IsActive(state)) return false;
+            preset._continuous = true;
+            preset._duration = ____hapticPreset._duration;
+            preset._frequency = ____hapticPreset._frequency;
+            preset._strength = Mathf.Max(_config.ArcHapticStrength, _config.WallClashHapticStrength);
+            if (preset._strength != 0) ____hapticFeedbackManager.PlayHapticFeedback(node, preset);
+            return false;
         }
     }
 }

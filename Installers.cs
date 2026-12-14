@@ -22,6 +22,7 @@ namespace HapticsTweaker
             Container.BindInterfacesTo<SliderHapticPatch>().AsSingle();
             Container.BindInterfacesTo<SaberClashPatch>().AsSingle();
             Container.BindInterfacesTo<WallClashPatch>().AsSingle();
+            Container.BindInterfacesTo<ArcAndObstacleHapticPatch>().AsSingle();
         }
     }
 }
