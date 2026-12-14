@@ -20,6 +20,29 @@ namespace HapticsTweaker.UI
             preset = Presets.Create();
         }
         
+        protected override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
+        {
+            base.DidActivate(firstActivation, addedToHierarchy, screenSystemEnabling);
+            var conflicts = Tweaks55Compat.GetConflicts();
+            for (int i = 0; i < _warnings.Length; i++)
+                _warnings[i] = i < conflicts.Count ? conflicts[i] : string.Empty;
+            NotifyPropertyChanged(nameof(Warning1));
+            NotifyPropertyChanged(nameof(Warning2));
+            NotifyPropertyChanged(nameof(Warning3));
+            NotifyPropertyChanged(nameof(ShowWarning1));
+            NotifyPropertyChanged(nameof(ShowWarning2));
+            NotifyPropertyChanged(nameof(ShowWarning3));
+        }
+
+        private readonly string[] _warnings = { string.Empty, string.Empty, string.Empty };
+
+        [UIValue("warning-1")] protected string Warning1 => _warnings[0];
+        [UIValue("warning-2")] protected string Warning2 => _warnings[1];
+        [UIValue("warning-3")] protected string Warning3 => _warnings[2];
+        [UIValue("show-warning-1")] protected bool ShowWarning1 => _warnings[0].Length > 0;
+        [UIValue("show-warning-2")] protected bool ShowWarning2 => _warnings[1].Length > 0;
+        [UIValue("show-warning-3")] protected bool ShowWarning3 => _warnings[2].Length > 0;
+
         [UIAction("d")]
         protected string DurationFormat(float value)
         {

@@ -30,6 +30,9 @@ namespace HapticsTweaker
         {
             _zenjector.Install<AppInstaller>(Location.App);
             _zenjector.Install<MenuInstaller>(Location.Menu);
+
+            foreach (var conflict in Tweaks55Compat.GetConflicts())
+                _log.Warn(conflict);
         }
 
         [OnExit]

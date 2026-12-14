@@ -3,10 +3,12 @@
     <tab tab-name='General/Info' tags='tabs'>
         <modifier-container child-expand-width='true' horizontal-fit='PreferredSize'>
             <toggle-setting text='Enable Mod' value='enable-mod' apply-on-change='true' hover-hint='Enables/Disables all mod functionality'/>
-            <text size-delta-y='7' align='Center' text='Duration is how long the controller vibrates, in seconds.'/>
-            <text size-delta-y='7' align='Center' text='Strength is what percent of full strength the controller vibrates at.'/>
-            <text size-delta-y='7' align='Center' text='Setting duration or strength to zero will disable that type of haptic.'/>
-			<horizontal/>
+            <text size-delta-y='5' align='Center' text='Duration is how long the controller vibrates, in seconds.'/>
+            <text size-delta-y='5' align='Center' text='Strength is what percent of full strength the controller vibrates at.'/>
+            <text size-delta-y='5' align='Center' text='Setting duration or strength to zero will disable that type of haptic.'/>
+            <text active='~show-warning-1' text='~warning-1' size-delta-y='4' font-color='#FFCC33' font-size='3' align='Center' word-wrapping='false'/>
+            <text active='~show-warning-2' text='~warning-2' size-delta-y='4' font-color='#FFCC33' font-size='3' align='Center' word-wrapping='false'/>
+            <text active='~show-warning-3' text='~warning-3' size-delta-y='4' font-color='#FFCC33' font-size='3' align='Center' word-wrapping='false'/>
         </modifier-container>
     </tab>
     <tab tab-name='Normal Notes' tags='tabs'>
