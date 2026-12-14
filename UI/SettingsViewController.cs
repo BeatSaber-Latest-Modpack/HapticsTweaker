@@ -1,6 +1,6 @@
 ﻿using BeatSaberMarkupLanguage.Attributes;
 using BeatSaberMarkupLanguage.ViewControllers;
-using Libraries.HM.HMLib.VR;
+using BeatSaber.Haptics;
 using System;
 using UnityEngine;
 using UnityEngine.XR;

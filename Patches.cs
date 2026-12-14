@@ -1,4 +1,4 @@
-﻿using Libraries.HM.HMLib.VR;
+﻿using BeatSaber.Haptics;
 using SiraUtil.Affinity;
 using SiraUtil.Logging;
 using UnityEngine;

@@ -26,6 +26,10 @@
             <HintPath>$(BeatSaberDir)\Libs\0Harmony.dll</HintPath>
             <Private>False</Private>
         </Reference>
+        <Reference Include="BeatSaber.Haptics">
+            <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BeatSaber.Haptics.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
         <Reference Include="BeatSaber.ViewSystem">
             <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BeatSaber.ViewSystem.dll</HintPath>
             <Private>false</Private>
