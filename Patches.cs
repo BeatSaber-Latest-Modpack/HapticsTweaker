@@ -6,11 +6,21 @@ using Zenject;
 
 namespace HapticsTweaker
 {
+    internal static class Presets
+    {
+        internal static HapticPresetSO Create()
+        {
+            var preset = ScriptableObject.CreateInstance<HapticPresetSO>();
+            preset._useAdvancedHapticsOnSupportedPlatforms = false;
+            return preset;
+        }
+    }
+
     internal class NoteCutPatch : IAffinity
     {
         [Inject] readonly SiraLog _log = null;
         [Inject] private readonly PluginConfig _config = null;
-        private readonly HapticPresetSO preset = ScriptableObject.CreateInstance<HapticPresetSO>();
+        private readonly HapticPresetSO preset = Presets.Create();
 
         [AffinityPrefix]
         [AffinityPatch(typeof(NoteCutHapticEffect), nameof(NoteCutHapticEffect.HitNote))]
@@ -59,7 +69,7 @@ namespace HapticsTweaker
     internal class SliderHapticPatch : IAffinity
     {
         [Inject] private readonly PluginConfig _config = null;
-        readonly HapticPresetSO preset = ScriptableObject.CreateInstance<HapticPresetSO>();
+        readonly HapticPresetSO preset = Presets.Create();
 
         [AffinityPrefix]
         [AffinityPatch(typeof(SliderHapticFeedbackInteractionEffect), "Vibrate")]

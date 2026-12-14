@@ -17,7 +17,7 @@ namespace HapticsTweaker.UI
 
         private void Awake()
         {
-            preset = ScriptableObject.CreateInstance<HapticPresetSO>();
+            preset = Presets.Create();
         }
         
         [UIAction("d")]
