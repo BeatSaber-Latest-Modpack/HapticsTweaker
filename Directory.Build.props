@@ -5,8 +5,8 @@
     <PropertyGroup>
         <AssemblyName>HapticsTweaker</AssemblyName>
         <Authors>BlqzingIce</Authors>
-        <Version>1.1.0</Version>
-        <GameVersion>1.39.1</GameVersion>
+        <Version>1.1.0+modpack.1</Version>
+        <GameVersion>1.46.0</GameVersion>
         <Description>Highly configurable controller haptics!</Description>
         <!-- <ProjectHome></ProjectHome> -->
         <!-- <ProjectSource></ProjectSource> -->
